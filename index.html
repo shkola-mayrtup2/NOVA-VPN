@@ -3,128 +3,87 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NOVA VPN — Your internet. Your freedom.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVA VPN</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: #080b1b;
-  color: white;
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080b1b;color:white;
+ font-family:Arial,sans-serif;
 }
-header {
-  padding: 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #252b49;
+header{
+ padding:22px;display:flex;
+ justify-content:space-between;
+ border-bottom:1px solid #252b49;
 }
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  letter-spacing: 3px;
-  color: #a78bfa;
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+button{
+ border:0;border-radius:12px;padding:13px;
+ background:linear-gradient(90deg,#2563eb,#792eff);
+ color:white;font-size:15px;cursor:pointer;
 }
-button {
-  background: linear-gradient(90deg,#2563eb,#792eff);
-  color: white;
-  border: 0;
-  border-radius: 12px;
-  padding: 14px 22px;
-  font-size: 16px;
-  cursor: pointer;
+main{max-width:750px;margin:auto;padding:45px 20px}
+h1{font-size:42px}
+p{color:#aab5d0;line-height:1.6}
+.card{
+ background:#11152b;border:1px solid #39346f;
+ border-radius:17px;padding:22px;margin:17px 0;
 }
-main {
-  max-width: 850px;
-  margin: auto;
-  padding: 90px 22px;
-  text-align: center;
-}
-h1 {
-  font-size: clamp(42px,8vw,72px);
-  margin-bottom: 15px;
-  background: linear-gradient(90deg,#60a5fa,#c084fc);
-  -webkit-background-clip: text;
-  color: transparent;
-}
-p {
-  color: #b7bfd7;
-  line-height: 1.7;
-  font-size: 17px;
-}
-.card {
-  margin: 45px auto;
-  padding: 30px;
-  max-width: 440px;
-  border: 1px solid #5542a5;
-  border-radius: 20px;
-  background: #11152b;
-}
-footer {
-  text-align: center;
-  color: #77809e;
-  padding: 35px;
-}
+.stat{font-size:28px;color:#a78bfa;font-weight:bold}
+footer{text-align:center;color:#77809e;padding:30px}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="logo">✦ NOVA VPN</div>
-  <button onclick="changeLanguage()">RU / EN</button>
+ <div class="logo">✦ NOVA VPN</div>
+ <button onclick="language()">RU / EN</button>
 </header>
-
 <main>
-  <h1 id="title">Твой интернет. Твои правила.</h1>
-  <p id="description">
-    Добро пожаловать в NOVA VPN.
-    Современный проект, посвящённый
-    приватности и безопасности в интернете.
-  </p>
+ <h1 id="title">Твой интернет. Твои правила.</h1>
+ <p id="subtitle">Добро пожаловать в NOVA VPN.</p>
 
-  <div class="card">
-    <h2 id="cardTitle">NOVA VPN</h2>
-    <p id="cardText">
-      Наш сервис находится в разработке.
-      Скоро здесь появится больше возможностей.
-    </p>
-    <button onclick="alert('NOVA VPN скоро запустится!')"
-      id="buttonText">
-      Скоро запуск
-    </button>
-  </div>
+ <div class="card">
+  <h2 id="account">Личный кабинет</h2>
+  <p id="status">Статус: демонстрационный аккаунт</p>
+  <div class="stat">DEMO</div>
+ </div>
+
+ <div class="card">
+  <h2 id="plans">Тарифы</h2>
+  <p>7 дней — 29 ₽</p>
+  <p>30 дней — 99 ₽</p>
+  <p>90 дней — 249 ₽</p>
+  <button onclick="alert('Продажи пока не открыты')"
+  id="buy">Скоро запуск</button>
+ </div>
+
+ <div class="card">
+  <h2 id="features">Возможности</h2>
+  <p>🔐 Конфиденциальность</p>
+  <p>🌍 Международная инфраструктура — в разработке</p>
+  <p>📱 Android и iPhone</p>
+ </div>
 </main>
-
-<footer>
-  © 2026 NOVA VPN
-</footer>
-
+<footer>© 2026 NOVA VPN</footer>
 <script>
-let english = false;
-
-function changeLanguage() {
-  english = !english;
-
-  document.getElementById("title").textContent =
-    english ? "Your internet. Your freedom."
-            : "Твой интернет. Твои правила.";
-
-  document.getElementById("description").textContent =
-    english
-    ? "Welcome to NOVA VPN. A modern project focused on online privacy and security."
-    : "Добро пожаловать в NOVA VPN. Современный проект, посвящённый приватности и безопасности в интернете.";
-
-  document.getElementById("cardTitle").textContent = "NOVA VPN";
-
-  document.getElementById("cardText").textContent =
-    english ? "Our service is under development."
-            : "Наш сервис находится в разработке.";
-
-  document.getElementById("buttonText").textContent =
-    english ? "Coming soon" : "Скоро запуск";
+let en=false;
+function language(){
+ en=!en;
+ document.getElementById('title').textContent=
+ en?'Your internet. Your freedom.':'Твой интернет. Твои правила.';
+ document.getElementById('subtitle').textContent=
+ en?'Welcome to NOVA VPN.':'Добро пожаловать в NOVA VPN.';
+ document.getElementById('account').textContent=
+ en?'Personal account':'Личный кабинет';
+ document.getElementById('status').textContent=
+ en?'Status: demo account':'Статус: демонстрационный аккаунт';
+ document.getElementById('plans').textContent=
+ en?'Plans':'Тарифы';
+ document.getElementById('buy').textContent=
+ en?'Coming soon':'Скоро запуск';
+ document.getElementById('features').textContent=
+ en?'Features':'Возможности';
 }
 </script>
-
 </body>
 </html>
