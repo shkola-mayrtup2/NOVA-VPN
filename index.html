@@ -1,277 +1,320 @@
-
+```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOVA VPN</title>
+<meta name="theme-color" content="#080b1b">
+<title>NOVA VPN — Your Internet. Your Rules.</title>
 
 <style>
-* {
- box-sizing: border-box;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:radial-gradient(ellipse at top,#25205c 0%,#080b1b 65%);
+ color:#fff;
+ font-family:Arial,sans-serif;
+ min-height:100vh;
 }
-
-body {
- margin: 0;
- background: radial-gradient(ellipse at top, #25205c 0%, #080b1b 65%);
- color: white;
- font-family: Arial, sans-serif;
- min-height: 100vh;
-}
-
-body::before {
- content: "";
- position: fixed;
- inset: 0;
- pointer-events: none;
- z-index: 0;
+body::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:0;
  background-image:
-  radial-gradient(2px 2px at 20% 30%, #fff, transparent),
-  radial-gradient(2px 2px at 70% 20%, #a78bfa, transparent),
-  radial-gradient(1px 1px at 40% 80%, #fff, transparent),
-  radial-gradient(2px 2px at 85% 65%, #818cf8, transparent),
-  radial-gradient(1px 1px at 10% 75%, #fff, transparent);
- background-size: 300px 300px;
+ radial-gradient(2px 2px at 20% 30%,#fff,transparent),
+ radial-gradient(2px 2px at 70% 20%,#a78bfa,transparent),
+ radial-gradient(1px 1px at 40% 80%,#fff,transparent),
+ radial-gradient(2px 2px at 85% 65%,#818cf8,transparent);
+ background-size:300px 300px;
 }
-
-header {
- position: relative;
- z-index: 1;
- padding: 16px;
- display: flex;
- align-items: center;
- justify-content: space-between;
- gap: 8px;
- border-bottom: 1px solid #252b49;
- background: rgba(8,11,27,.75);
- backdrop-filter: blur(12px);
+header{
+ position:sticky;
+ top:0;
+ z-index:5;
+ padding:15px 20px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ background:rgba(8,11,27,.88);
+ backdrop-filter:blur(14px);
+ border-bottom:1px solid #39346f;
 }
-
-.logo {
- font-size: clamp(19px,5vw,25px);
- font-weight: bold;
- color: #a78bfa;
- white-space: nowrap;
- text-shadow: 0 0 15px #8b5cf6;
+.logo{
+ font-size:23px;
+ font-weight:bold;
+ color:#a78bfa;
+ text-shadow:0 0 15px #8b5cf6;
 }
-
-button {
- border: 0;
- border-radius: 12px;
- padding: 13px 18px;
- background: linear-gradient(90deg,#2563eb,#792eff);
- color: white;
- font-size: 15px;
- cursor: pointer;
- box-shadow: 0 0 18px rgba(90,80,255,.35);
- transition: all .25s ease;
+button{
+ border:0;
+ border-radius:12px;
+ padding:12px 17px;
+ background:linear-gradient(90deg,#2563eb,#792eff);
+ color:white;
+ font-size:14px;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 0 18px rgba(90,80,255,.35);
+ transition:.25s;
 }
-
-button:hover {
- transform: translateY(-2px);
- box-shadow: 0 0 28px rgba(120,90,255,.7);
+button:hover{
+ transform:translateY(-2px);
+ box-shadow:0 0 28px rgba(120,90,255,.7);
 }
-
-main {
- position: relative;
- z-index: 1;
- max-width: 750px;
- margin: auto;
- padding: 35px 20px;
+nav{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:10px;
+ padding:12px;
+ position:relative;
+ z-index:1;
 }
-
-h1 {
- font-size: clamp(30px,7vw,42px);
- color: white;
- text-shadow: 0 0 20px rgba(130,90,255,.5);
+nav a{
+ color:#c4b5fd;
+ text-decoration:none;
+ font-size:14px;
+ padding:8px;
 }
-
-h2 {
- color: #c4b5fd;
+main{
+ position:relative;
+ z-index:1;
+ max-width:850px;
+ margin:auto;
+ padding:30px 18px;
 }
-
-p {
- color: #aab5d0;
- line-height: 1.6;
+.hero{
+ text-align:center;
+ padding:45px 10px 30px;
 }
-
-.card {
- background: linear-gradient(145deg,#151a38,#0d1127);
- border: 1px solid #5545a8;
- border-radius: 20px;
- padding: 22px;
- margin: 17px 0;
- box-shadow: 0 8px 25px rgba(0,0,0,.25);
- transition: all .3s ease;
- animation: novaAppear .7s ease both;
+h1{
+ font-size:clamp(32px,8vw,52px);
+ margin-bottom:12px;
+ text-shadow:0 0 25px rgba(130,90,255,.6);
 }
-
-.card:hover {
- transform: translateY(-4px);
- box-shadow: 0 0 25px rgba(110,80,255,.25);
+.hero p{font-size:17px}
+p{color:#aab5d0;line-height:1.6}
+.card{
+ background:linear-gradient(145deg,#151a38,#0d1127);
+ border:1px solid #5545a8;
+ border-radius:20px;
+ padding:22px;
+ margin:18px 0;
+ box-shadow:0 8px 25px rgba(0,0,0,.25);
+ animation:appear .6s ease both;
 }
-
-.stat {
- font-size: 28px;
- color: #a78bfa;
- font-weight: bold;
- text-shadow: 0 0 15px #8b5cf6;
+h2{color:#c4b5fd}
+.stat{
+ font-size:30px;
+ color:#a78bfa;
+ font-weight:bold;
+ text-shadow:0 0 15px #8b5cf6;
 }
-
-a {
- text-decoration: none;
+.plan-price{
+ font-size:25px;
+ font-weight:bold;
+ color:#a78bfa;
 }
-
-footer {
- position: relative;
- z-index: 1;
- text-align: center;
- color: #77809e;
- padding: 30px;
+.plan{
+ border:1px solid #39346f;
+ border-radius:15px;
+ padding:16px;
+ margin:12px 0;
+ background:#10152d;
 }
-
-@keyframes novaAppear {
- from {
-  opacity: 0;
-  transform: translateY(20px);
- }
- to {
-  opacity: 1;
-  transform: translateY(0);
- }
+.profile-info{
+ padding:12px;
+ background:#0b1024;
+ border-radius:12px;
+ margin:10px 0;
 }
-
-@media(max-width:480px) {
- main {
-  padding: 25px 14px;
- }
- .card {
-  padding: 18px;
- }
+.hidden{display:none}
+footer{
+ position:relative;
+ z-index:1;
+ text-align:center;
+ color:#77809e;
+ padding:30px;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:480px){
+ header{padding:12px}
+ .logo{font-size:19px}
+ main{padding:20px 13px}
+ .card{padding:18px}
 }
 </style>
 </head>
 
 <body>
-
 <header>
  <div class="logo">✦ NOVA VPN</div>
- <button onclick="language()">RU / EN</button>
+ <button onclick="language()" id="langButton">RU / EN</button>
 </header>
 
-<main>
+<nav>
+ <a href="#home" id="navHome">Главная</a>
+ <a href="#profile" id="navProfile">Профиль</a>
+ <a href="#plans" id="navPlans">Тарифы</a>
+ <a href="#support" id="navSupport">Поддержка</a>
+</nav>
 
+<main>
+<section class="hero" id="home">
  <h1 id="title">Твой интернет. Твои правила.</h1>
  <p id="subtitle">Добро пожаловать в NOVA VPN.</p>
+ <a href="#profile"><button id="heroButton">🚀 Начать</button></a>
+</section>
 
- <div class="card">
-  <h2 id="account">Личный кабинет</h2>
-  <p id="status">Статус: демонстрационный аккаунт</p>
-  <div class="stat">DEMO</div>
-  <br>
-  <button onclick="alert('Демонстрационный режим. VPN пока не подключён.')">
-   🚀 CONNECT
-  </button>
+<section class="card" id="profile">
+ <h2 id="accountTitle">👤 Личный кабинет</h2>
+ <p id="status">Статус аккаунта</p>
+ <div class="stat">DEMO</div>
+
+ <div class="profile-info">
+  <p id="profileId">ID: DEMO-001</p>
+  <p id="profileLanguage">Язык: Русский</p>
+  <p id="profilePlan">Тариф: Не выбран</p>
  </div>
 
- <div class="card">
-  <h2>Telegram NOVA VPN</h2>
-  <p id="telegramText">Наш демонстрационный бот</p>
-  <a href="https://t.me/Novavpn_mybot" target="_blank" rel="noopener noreferrer">
-   <button id="telegramButton">Открыть Telegram</button>
-  </a>
+ <button onclick="connect()" id="connectButton">🚀 CONNECT</button>
+ <button onclick="toggleProfile()" id="profileButton">Показать профиль</button>
+
+ <div id="profileDetails" class="hidden">
+  <p id="profileDescription">Это демонстрационный профиль NOVA VPN.</p>
+  <button onclick="toggleProfile()" id="closeButton">Закрыть</button>
  </div>
+</section>
 
- <div class="card">
-  <h2 id="plans">💎 Тарифы NOVA VPN</h2>
+<section class="card" id="plans">
+ <h2 id="plansTitle">💎 Тарифы NOVA VPN</h2>
 
+ <div class="plan">
   <h3>🌙 START</h3>
-  <p>7 дней — 29 ₽</p>
+  <div class="plan-price">29 ₽</div>
+  <p id="startDescription">7 дней</p>
+  <button onclick="choosePlan('START')" id="startButton">Выбрать</button>
+ </div>
 
+ <div class="plan">
   <h3>⭐ PREMIUM</h3>
-  <p>30 дней — 99 ₽</p>
+  <div class="plan-price">99 ₽</div>
+  <p id="premiumDescription">30 дней</p>
+  <button onclick="choosePlan('PREMIUM')" id="premiumButton">Выбрать</button>
+ </div>
 
+ <div class="plan">
   <h3>🚀 ULTRA</h3>
-  <p>90 дней — 249 ₽</p>
-
-  <p id="demoNotice">Все тарифы демонстрационные. Продажи не открыты.</p>
+  <div class="plan-price">249 ₽</div>
+  <p id="ultraDescription">90 дней</p>
+  <button onclick="choosePlan('ULTRA')" id="ultraButton">Выбрать</button>
  </div>
 
- <div class="card">
-  <h2 id="features">Возможности</h2>
-  <p id="feature1">🔐 Конфиденциальность</p>
-  <p id="feature2">🌍 Международная инфраструктура — в разработке</p>
-  <p id="feature3">📱 Android и iPhone</p>
- </div>
+ <p id="demoNotice">Тарифы демонстрационные. Оплата пока не подключена.</p>
+</section>
 
- <div class="card">
-  <h2 id="support">🛟 Поддержка</h2>
-  <p id="supportText">Есть вопросы? Напишите нам в Telegram.</p>
-  <a href="https://t.me/Novavpn_mybot">
-   <button id="supportButton">Связаться с нами</button>
-  </a>
- </div>
+<section class="card">
+ <h2 id="featuresTitle">✨ Возможности</h2>
+ <p id="feature1">🔐 Конфиденциальность</p>
+ <p id="feature2">🌍 Международная инфраструктура — в разработке</p>
+ <p id="feature3">📱 Поддержка мобильных устройств</p>
+ <p id="feature4">⚡ Удобный интерфейс</p>
+</section>
 
+<section class="card">
+ <h2>✈️ Telegram NOVA VPN</h2>
+ <p id="telegramDescription">Наш демонстрационный Telegram-бот.</p>
+ <a href="https://t.me/Novavpn_mybot" target="_blank" rel="noopener noreferrer">
+  <button id="telegramButton">Открыть Telegram</button>
+ </a>
+</section>
+
+<section class="card" id="support">
+ <h2 id="supportTitle">🛟 Поддержка</h2>
+ <p id="supportDescription">Есть вопросы? Напишите нам в Telegram.</p>
+ <a href="https://t.me/Novavpn_mybot" target="_blank" rel="noopener noreferrer">
+  <button id="supportButton">Связаться с нами</button>
+ </a>
+</section>
 </main>
 
-<footer>© 2026 NOVA VPN</footer>
+<footer>© 2026 NOVA VPN · Demo Version</footer>
 
 <script>
-let en = false;
+let en=false;
+let selectedPlan='Не выбран';
 
-function language() {
- en = !en;
+function connect(){
+ alert(en
+  ? 'Demo mode. VPN connection is not active yet.'
+  : 'Демонстрационный режим. VPN пока не подключён.');
+}
 
- document.getElementById('title').textContent =
-  en ? 'Your internet. Your rules.' : 'Твой интернет. Твои правила.';
+function choosePlan(plan){
+ selectedPlan=plan;
+ document.getElementById('profilePlan').textContent=
+  en?'Plan: '+plan:'Тариф: '+plan;
+ alert(en
+  ? 'Demo plan selected: '+plan+'. Payment is disabled.'
+  : 'Выбран демонстрационный тариф: '+plan+'. Оплата не подключена.');
+}
 
- document.getElementById('subtitle').textContent =
-  en ? 'Welcome to NOVA VPN.' : 'Добро пожаловать в NOVA VPN.';
+function toggleProfile(){
+ document.getElementById('profileDetails').classList.toggle('hidden');
+}
 
- document.getElementById('account').textContent =
-  en ? 'Personal account' : 'Личный кабинет';
+function setText(id,ru,eng){
+ document.getElementById(id).textContent=en?eng:ru;
+}
 
- document.getElementById('status').textContent =
-  en ? 'Status: demo account' : 'Статус: демонстрационный аккаунт';
+function language(){
+ en=!en;
+ document.documentElement.lang=en?'en':'ru';
 
- document.getElementById('plans').textContent =
-  en ? '💎 NOVA VPN Plans' : '💎 Тарифы NOVA VPN';
-
- document.getElementById('features').textContent =
-  en ? 'Features' : 'Возможности';
-
- document.getElementById('telegramText').textContent =
-  en ? 'Our demonstration bot' : 'Наш демонстрационный бот';
-
- document.getElementById('telegramButton').textContent =
-  en ? 'Open Telegram' : 'Открыть Telegram';
-
- document.getElementById('demoNotice').textContent =
-  en ? 'All plans are demos. Sales are not open.' :
-  'Все тарифы демонстрационные. Продажи не открыты.';
-
- document.getElementById('feature1').textContent =
-  en ? '🔐 Privacy' : '🔐 Конфиденциальность';
-
- document.getElementById('feature2').textContent =
-  en ? '🌍 International infrastructure — in development' :
-  '🌍 Международная инфраструктура — в разработке';
-
- document.getElementById('feature3').textContent =
-  en ? '📱 Android and iPhone' : '📱 Android и iPhone';
-
- document.getElementById('support').textContent =
-  en ? '🛟 Support' : '🛟 Поддержка';
-
- document.getElementById('supportText').textContent =
-  en ? 'Questions? Contact us on Telegram.' :
-  'Есть вопросы? Напишите нам в Telegram.';
-
- document.getElementById('supportButton').textContent =
-  en ? 'Contact us' : 'Связаться с нами';
+ setText('title','Твой интернет. Твои правила.','Your internet. Your rules.');
+ setText('subtitle','Добро пожаловать в NOVA VPN.','Welcome to NOVA VPN.');
+ setText('navHome','Главная','Home');
+ setText('navProfile','Профиль','Profile');
+ setText('navPlans','Тарифы','Plans');
+ setText('navSupport','Поддержка','Support');
+ setText('heroButton','🚀 Начать','🚀 Get started');
+ setText('accountTitle','👤 Личный кабинет','👤 Personal account');
+ setText('status','Статус аккаунта','Account status');
+ setText('profileId','ID: DEMO-001','ID: DEMO-001');
+ setText('profileLanguage','Язык: Русский','Language: English');
+ setText('profilePlan','Тариф: '+selectedPlan,'Plan: '+selectedPlan);
+ setText('profileButton','Показать профиль','Show profile');
+ setText('profileDescription','Это демонстрационный профиль NOVA VPN.','This is a NOVA VPN demo profile.');
+ setText('closeButton','Закрыть','Close');
+ setText('connectButton','🚀 CONNECT','🚀 CONNECT');
+ setText('plansTitle','💎 Тарифы NOVA VPN','💎 NOVA VPN Plans');
+ setText('startDescription','7 дней','7 days');
+ setText('premiumDescription','30 дней','30 days');
+ setText('ultraDescription','90 дней','90 days');
+ setText('startButton','Выбрать','Select');
+ setText('premiumButton','Выбрать','Select');
+ setText('ultraButton','Выбрать','Select');
+ setText('demoNotice','Тарифы демонстрационные. Оплата пока не подключена.','Demo plans. Payments are not active.');
+ setText('featuresTitle','✨ Возможности','✨ Features');
+ setText('feature1','🔐 Конфиденциальность','🔐 Privacy');
+ setText('feature2','🌍 Международная инфраструктура — в разработке','🌍 International infrastructure — in development');
+ setText('feature3','📱 Поддержка мобильных устройств','📱 Mobile device support');
+ setText('feature4','⚡ Удобный интерфейс','⚡ Easy-to-use interface');
+ setText('telegramDescription','Наш демонстрационный Telegram-бот.','Our Telegram demo bot.');
+ setText('telegramButton','Открыть Telegram','Open Telegram');
+ setText('supportTitle','🛟 Поддержка','🛟 Support');
+ setText('supportDescription','Есть вопросы? Напишите нам в Telegram.','Questions? Contact us on Telegram.');
+ setText('supportButton','Связаться с нами','Contact us');
+ setText('langButton','RU / EN','RU / EN');
 }
 </script>
-
 </body>
 </html>
 ```
