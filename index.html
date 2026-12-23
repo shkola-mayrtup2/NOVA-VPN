@@ -9,15 +9,25 @@
 *{box-sizing:border-box}
 body{
  margin:0;background:#080b1b;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:22px;display:flex;
+ font-family:Arial,sans-header{
+ padding:16px;
+ display:flex;
+ align-items:center;
  justify-content:space-between;
+ gap:12px;
  border-bottom:1px solid #252b49;
 }
-.logo{font-size:25px;font-weight:bold;color:#a78bfa}
-button{
+
+.logo{
+ font-size:clamp(19px,5vw,25px);
+ font-weight:bold;
+ color:#a78bfa;
+ white-space:nowrap;
+}
+
+header button{
+ flex-shrink:0;
+}
  border:0;border-radius:12px;padding:13px;
  background:linear-gradient(90deg,#2563eb,#792eff);
  color:white;font-size:15px;cursor:pointer;
