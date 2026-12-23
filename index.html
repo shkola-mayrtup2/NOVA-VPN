@@ -7,12 +7,19 @@
 <title>NOVA VPN</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- background:
-  radial-gradient(ellipse at top, #25205c 0%, #080b1b 65%);
- color:white;
- font-family:Arial,sans-serif;
+body::before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:-1;
+ background-image:
+  radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+  radial-gradient(2px 2px at 70% 20%, #a78bfa, transparent),
+  radial-gradient(1px 1px at 40% 80%, #fff, transparent),
+  radial-gradient(2px 2px at 85% 65%, #818cf8, transparent),
+  radial-gradient(1px 1px at 10% 75%, #fff, transparent);
+ background-size:300px 300px;
 }
 header{
  padding:16px;
